@@ -1,9 +1,16 @@
 /* All styling for the Animator app. Its code only attaches class names. */
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 100%; height: 100%; overflow: hidden; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-/* ── Layout: two columns ─────────────────────────────────────────────────── */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
 
 .app {
   display: flex;
@@ -15,7 +22,6 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   font-size: 14px;
 }
 
-/* Left column: the code editor. */
 .code-col {
   width: 42%;
   min-width: 320px;
@@ -26,12 +32,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   background: #0f0f1e;
 }
 
-/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
-   state; hiding it gives the right column the full width. */
-.app.code-hidden .code-col { display: none; }
+.app.code-hidden .code-col {
+  display: none;
+}
 
-/* A small emoji button (the code pane's collapse toggle, and the playback
-   controls once they exist). */
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -45,9 +49,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   line-height: 1;
   padding: 5px 8px;
 }
-.icon-btn:hover { background: #3a3a5e; }
 
-/* ── Code panel (left column) ───────────────────────────────────────────── */
+.icon-btn:hover {
+  background: #3a3a5e;
+}
 
 .code-panel {
   flex: 1;
@@ -56,6 +61,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   flex-direction: column;
   overflow: hidden;
 }
+
 .code-header {
   display: flex;
   align-items: center;
@@ -65,21 +71,21 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   background: #1a1a3e;
   border-bottom: 1px solid #3a3a5e;
 }
+
 .code-title {
   color: #e8d8b0;
-  font-family: 'Georgia', serif;
+  font-family: Georgia, serif;
   font-size: 16px;
   letter-spacing: 1px;
 }
 
-/* Wrapper holding the editor. */
 .code-editor-wrap {
   flex: 1;
   min-height: 0;
   position: relative;
   display: flex;
 }
-/* CodeMirror mount node: grows to fill the panel. */
+
 .code-editor {
   flex: 1;
   min-height: 0;
@@ -87,9 +93,12 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   overflow: hidden;
   background: #0d0d1a;
 }
-.code-editor .cm-editor { width: 100%; height: 100%; }
 
-/* Collapsible reference of the built-ins available to draw functions. */
+.code-editor .cm-editor {
+  width: 100%;
+  height: 100%;
+}
+
 .reference {
   margin: 8px 14px 0;
   border: 1px solid #3a3a5e;
@@ -97,6 +106,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   background: #0d0d1a;
   overflow: hidden;
 }
+
 .reference-summary {
   padding: 6px 12px;
   cursor: pointer;
@@ -105,12 +115,20 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   font-size: 12px;
   user-select: none;
 }
-.reference-summary:hover { color: #e8d8b0; }
+
+.reference-summary:hover {
+  color: #e8d8b0;
+}
+
 .reference-body {
   padding: 4px 12px 10px;
   border-top: 1px solid #3a3a5e;
 }
-.reference-group { margin-top: 8px; }
+
+.reference-group {
+  margin-top: 8px;
+}
+
 .reference-group-title {
   color: #8a8aca;
   font-family: monospace;
@@ -119,6 +137,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   letter-spacing: 0.04em;
   margin-bottom: 4px;
 }
+
 .reference-row {
   display: flex;
   flex-wrap: wrap;
@@ -126,30 +145,94 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   gap: 4px 10px;
   padding: 1px 0;
 }
+
 .reference-sig {
   color: #89ddff;
   font-family: monospace;
   font-size: 12px;
   white-space: pre;
 }
-.reference-desc { color: #6a7a8a; font-size: 11px; }
 
-/* ── Animation area (right column) ──────────────────────────────────────── */
+.reference-desc {
+  color: #6a7a8a;
+  font-size: 11px;
+}
 
 .canvas-area {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  min-height: 0;
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 20px;
+  overflow: auto;
   background: #0a0a14;
-  container-type: size;
 }
 
-/* The interpreter's List(Path) (or its error), shown as text before the
-   animation pane is built. */
+.canvas-area > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  background: #1a1a2e;
+  border: 1px solid #3a3a5e;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.canvas-area label {
+  color: #e8d8b0;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.canvas-area select {
+  background: #2a2a4a;
+  color: #e8d8b0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.canvas-area input[type="range"] {
+  width: 100px;
+  accent-color: #8a8aca;
+  cursor: pointer;
+}
+
+.canvas-area input[type="color"] {
+  display: inline-block;
+  width: 50px;
+  height: 32px;
+  padding: 2px;
+  background: #ffffff;
+  border: 1px solid #8a8aca;
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.canvas,
+#animation-canvas {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
 .output {
   align-self: stretch;
   margin: 0;
@@ -161,23 +244,20 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   color: #cfe3ff;
   white-space: pre-wrap;
   word-break: break-word;
+  flex-shrink: 0;
 }
-/* Leave room for the reveal button, which only overlays this pane while the
-   code column is hidden. */
-.app.code-hidden .output { padding-top: 48px; }
 
-/* Button that reveals the code column again when it is hidden. */
+.app.code-hidden .output {
+  padding-top: 48px;
+}
+
+.app.code-hidden .canvas-area {
+  padding-top: 48px;
+}
+
 .reveal-code {
   position: absolute;
   top: 12px;
   left: 12px;
   z-index: 10;
 }
-
-/* A centred square that fits the (possibly non-square) animation area. Give your
-   <canvas> this class, so that drawings aren't stretched. */
-.canvas {
-  width: min(100cqw, 100cqh);
-  height: min(100cqw, 100cqh);
-}
-
